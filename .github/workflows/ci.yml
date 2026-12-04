@@ -31,7 +31,7 @@ jobs:
           python -m pip install pytest pytest-asyncio anyio pydantic pynacl requests z3-solver pip-audit
 
       - name: 2. Secret & Credential Hygiene Scan
-        run: python -m pytest -q test_ci_and_secret_hygiene.py
+        run: python -m pytest -q tests/test_ci_and_secret_hygiene.py
 
       - name: 3. Full Offline Pytest Verification Suite
         run: python -m pytest -q
@@ -40,7 +40,7 @@ jobs:
         run: python -B anti_wrapper_audit.py --target-dir . --baseline-file ANTI_WRAPPER_BASELINE.json --fail-on-regression
 
       - name: 5. Dizzy <-> CouncilEngine Shared Approval & Router Contract
-        run: python -m pytest -q test_dizzy_approval_contract.py
+        run: python -m pytest -q tests/test_dizzy_approval_contract.py
 
       - name: 6. Dependency Vulnerability Scan
         if: github.event_name == 'pull_request'

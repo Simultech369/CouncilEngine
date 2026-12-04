@@ -43,7 +43,7 @@ class CouncilCICDWorkflow:
         authenticator: Optional[ApprovalAuthenticator] = None,
         workspace_root: Optional[str] = None
     ):
-        self.workspace_root = workspace_root or os.path.dirname(os.path.abspath(__file__))
+        self.workspace_root = workspace_root or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
         self.policy_env = policy_receipt_env
         self.approval_env = policy_approval_env
         self.authenticator = authenticator or DenyAllApprovalAuthenticator()

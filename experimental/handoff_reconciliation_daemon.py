@@ -37,12 +37,18 @@ class HandoffReconciliationDaemon:
     """
 
     def __init__(self, workspace_root: Optional[str] = None):
-        self.workspace_root = workspace_root or os.path.dirname(os.path.abspath(__file__))
+        self.workspace_root = workspace_root or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
     def scan_workspace_state(self) -> Dict[str, Any]:
         """Scans the workspace directory to compute verified metrics."""
-        test_files = sorted(glob.glob(os.path.join(self.workspace_root, "test_*.py")))
-        all_py_files = sorted(glob.glob(os.path.join(self.workspace_root, "*.py")))
+        test_files = sorted(
+            glob.glob(os.path.join(self.workspace_root, "test_*.py"))
+            + glob.glob(os.path.join(self.workspace_root, "tests", "test_*.py"))
+        )
+        all_py_files = sorted(
+            glob.glob(os.path.join(self.workspace_root, "*.py"))
+            + glob.glob(os.path.join(self.workspace_root, "experimental", "*.py"))
+        )
         non_test_files = [f for f in all_py_files if not os.path.basename(f).startswith("test_")]
 
         # Read rules

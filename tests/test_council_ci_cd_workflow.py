@@ -7,7 +7,7 @@ from human_approval import HMACApprovalAuthenticator
 class TestCouncilCICDWorkflow(unittest.TestCase):
 
     def setUp(self):
-        workspace_root = os.path.dirname(os.path.abspath(__file__))
+        workspace_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
         miner = VisionPolicyMiner(workspace_root)
         _, self.policy_env = miner.compile_vision_constitution()
         

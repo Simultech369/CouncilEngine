@@ -6,7 +6,7 @@ from council_contracts import VisionPolicyReceipt
 class TestVisionPolicyMiner(unittest.TestCase):
 
     def setUp(self):
-        self.workspace_root = os.path.dirname(os.path.abspath(__file__))
+        self.workspace_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
         self.miner = VisionPolicyMiner(self.workspace_root)
         # Create dummy blueprints for testing
         for i in range(10):

@@ -1,6 +1,12 @@
 import json
+import os
+import sys
 import time
 from typing import Dict, Any, List, Optional, Union
+
+_EXP_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "experimental")
+if _EXP_DIR not in sys.path:
+    sys.path.insert(0, _EXP_DIR)
 from council_contracts import ImmutableContract
 from council_verifier import CouncilReceiptVerifier
 from authority_conflict_detector import AuthorityConflictDetector

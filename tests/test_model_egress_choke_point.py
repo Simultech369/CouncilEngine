@@ -191,7 +191,7 @@ class TestModelEgressChokePoint(unittest.TestCase):
         Static AST Scan: Verifies that no production Python module makes direct un-gatewayed
         requests.post or requests.get calls for model inference outside of ModelGateway.
         """
-        repo_dir = os.path.dirname(os.path.abspath(__file__))
+        repo_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
         allowed_files = {
             "model_gateway.py",
             "council_api_server.py",  # Server REST listener
