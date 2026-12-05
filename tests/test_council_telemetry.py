@@ -73,8 +73,11 @@ class TestCouncilTelemetry(unittest.TestCase):
 
     def test_review_hop_trace_receipt_records_provenance_without_sandbox_overclaim(self):
         curr_dir = os.path.abspath(os.path.dirname(__file__))
+        parent_dir = os.path.abspath(os.path.join(curr_dir, ".."))
         if os.path.exists(os.path.join(curr_dir, ".git")):
             repo_root = curr_dir
+        elif os.path.exists(os.path.join(parent_dir, ".git")):
+            repo_root = parent_dir
         else:
             repo_root = os.path.abspath(os.path.join(curr_dir, "..", ".."))
         cmd = self.tracer.build_command_record(

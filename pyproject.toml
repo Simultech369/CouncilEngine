@@ -1,0 +1,4 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "experimental"]
+asyncio_default_fixture_loop_scope = "function"

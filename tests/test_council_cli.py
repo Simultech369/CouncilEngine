@@ -14,7 +14,7 @@ class TestCouncilCLI(unittest.TestCase):
         shutil.rmtree(self.test_state_dir, ignore_errors=True)
 
     def run_cli(self, args: list) -> subprocess.CompletedProcess:
-        council_dir = os.path.dirname(os.path.abspath(__file__))
+        council_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
         cli_path = os.path.join(council_dir, "council_cli.py")
         cmd = [sys.executable, cli_path] + args
         env = os.environ.copy()

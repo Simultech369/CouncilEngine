@@ -16,9 +16,15 @@ Offline deterministic verification helper, task router, AST/policy auditor, huma
 | :--- | :--- | :--- |
 | **Verification Task Router** | **Deterministic Local Routing**: Accepts verification jobs, tracks state (`queued -> running -> waiting_for_approval -> approved \| rejected`), and lists exact promotion blockers. | `task_router.py`, `council_api_server.py` |
 | **Human-Approval Gate (HITL)** | **Dual-Control Sign-Off**: Issues signed `resume_token` checkpoints, records approve/reject decisions in a hash-chained audit log, and shares canonical approval states with Dizzy (`waiting_for_approval`, `approved`, `rejected`, `resumed`, `cancelled`). | `human_approval.py`, `council_api_server.py` |
-| **Static Rehearsal & AST Audit** | **Strictly Offline / Zero Egress**: Dead-code/wrapper AST scanner and static patch validation without repository mutation. | `anti_wrapper_audit.py`, `sovereign_swebench_batch_runner.py` |
+| **Static Rehearsal & AST Audit** | **Strictly Offline / Zero Egress**: Dead-code/wrapper AST scanner and static patch validation without repository mutation. | `anti_wrapper_audit.py`, `experimental/sovereign_swebench_batch_runner.py` |
 | **Consensus & Formal Checks** | **Deterministic Local Math**: Merkle state proofs, CWE vulnerability AST checks, and typed receipt envelopes. | `council_contracts.py`, `bounty_vulnerability_engine.py`, `distributed_merkle_state_sync.py` |
 | **Model Gateway Guardrails** | **Bounded Adapter Surface**: Local/mock adapters by default, PII leak guard, spend ledger, and bounded schema-validation retries with receipts. | `model_gateway.py`, `windows_spend_ledger.py` |
+
+### Directory Layout
+
+- **Repository root (`*.py`)**: Authoritative verification router, human-approval gate, typed receipt contracts, CWE/AST verifiers, Node/Python bridge runner (`bridge_rehearsal_runner.py`), and bounded model gateway.
+- **`experimental/`**: Research orchestrators, RLVR/SWE-bench harnesses, theorem-prover adapters, and optional domain engines (`pbm_*.py`).
+- **`tests/`**: Full offline `pytest` verification suite (`test_*.py`).
 
 ---
 

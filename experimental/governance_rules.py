@@ -11,8 +11,9 @@ import time
 import hashlib
 from typing import Dict, List, Any, Optional, Literal
 
-RULES_FILE = os.path.join(os.path.dirname(__file__), "FORMAL_RULES_LEDGER.json")
-PRACTICES_FILE = os.path.join(os.path.dirname(__file__), "WORKING_BEST_PRACTICES.json")
+_REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RULES_FILE = os.path.join(_REPO_ROOT, "FORMAL_RULES_LEDGER.json")
+PRACTICES_FILE = os.path.join(_REPO_ROOT, "WORKING_BEST_PRACTICES.json")
 
 # ============================================================================
 # 1. INITIAL FORMAL RULES SEED

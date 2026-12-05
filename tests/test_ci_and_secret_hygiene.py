@@ -6,7 +6,7 @@ import re
 import subprocess
 from pathlib import Path
 
-REPO_ROOT = Path(__file__).resolve().parent
+REPO_ROOT = Path(__file__).resolve().parent.parent
 
 FORBIDDEN_FILENAMES = (
     re.compile(r"^\.env$", re.IGNORECASE),
@@ -27,6 +27,9 @@ FIXTURE_EXEMPTIONS = {
     "test_ci_and_secret_hygiene.py",
     "test_redaction_and_dlp.py",
     "test_security_invariants.py",
+    "tests/test_ci_and_secret_hygiene.py",
+    "tests/test_redaction_and_dlp.py",
+    "tests/test_security_invariants.py",
 }
 
 
@@ -36,10 +39,10 @@ def test_council_ci_workflow_enforces_ordered_gates() -> None:
     text = ci_path.read_text(encoding="utf-8")
 
     required_fragments = [
-        "python -m pytest -q test_ci_and_secret_hygiene.py",
+        "python -m pytest -q tests/test_ci_and_secret_hygiene.py",
         "python -m pytest -q",
         "anti_wrapper_audit.py --target-dir . --baseline-file ANTI_WRAPPER_BASELINE.json --fail-on-regression",
-        "test_dizzy_approval_contract.py",
+        "tests/test_dizzy_approval_contract.py",
         "pip-audit",
     ]
     for fragment in required_fragments:

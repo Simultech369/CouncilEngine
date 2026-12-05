@@ -28,6 +28,9 @@ class VisionPolicyMiner:
 
     def mine_repository_evidence(self) -> Dict[str, Any]:
         test_files = [f for f in os.listdir(self.workspace_root) if f.startswith("test_") and f.endswith(".py")]
+        tests_subdir = os.path.join(self.workspace_root, "tests")
+        if os.path.isdir(tests_subdir):
+            test_files.extend(f for f in os.listdir(tests_subdir) if f.startswith("test_") and f.endswith(".py"))
         blueprints = [f for f in os.listdir(self.workspace_root) if f.endswith("_blueprint.md") or f.endswith("_spec.md")]
         
         evidence = {
