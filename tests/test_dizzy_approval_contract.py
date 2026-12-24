@@ -163,6 +163,37 @@ class TestDizzyCouncilApprovalAndRouterContract(unittest.TestCase):
         with self.assertRaises(ValueError):
             execute_bridge_rehearsal(tampered)
 
+    def test_bridge_rehearsal_runner_emits_native_lanes_and_dual_reads_verification_task(self):
+        neutral_payload = {
+            "verification_task": {
+                "id": "issue_6_docs_alignment",
+                "title": "Fix regression bug in walkthrough field name",
+                "description": "Reproduce failing doc assertion and add unit test coverage.",
+                "target_files": ["docs/a2a_council_hitl_walkthrough.md"],
+                "test_command": "npm run check:docs",
+                "payload_sha256": "2" * 64,
+            },
+            "proof_boundaries": ["sidecar_rehearsal_is_not_runtime_promotion"],
+        }
+        digest = sha256_hex_lower(canonical_json(neutral_payload))
+        req = {
+            "schema_version": BRIDGE_REQUEST_SCHEMA,
+            "request_id": "req_neutral_01",
+            "payload": neutral_payload,
+            "integrity": {
+                "canonicalization": BRIDGE_CANONICALIZATION,
+                "payload_sha256": digest,
+            },
+        }
+        resp = execute_bridge_rehearsal(req)
+        self.assertEqual(resp["schema_version"], BRIDGE_RESPONSE_SCHEMA)
+        self.assertEqual(resp["receipt_authority"], "rehearsal_receipt")
+        self.assertFalse(resp["runtime_promotion_allowed"])
+        self.assertNotEqual(resp["assigned_lane"], "BOUNTY_SCOUT")
+        self.assertIn(resp["assigned_lane"], {"DEBUGGER", "TEST_WRITER", "INTEGRATOR"})
+        self.assertEqual(resp["enforced_verification_command"], "npm run check:docs")
+        self.assertEqual(resp["sanitized_target_files"], ["docs/a2a_council_hitl_walkthrough.md"])
+
 
 if __name__ == "__main__":
     unittest.main()

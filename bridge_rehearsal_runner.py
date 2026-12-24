@@ -76,22 +76,19 @@ def sanitize_relative_paths(raw_paths: List[Any]) -> List[str]:
     return sanitized
 
 
-def classify_assigned_lane(bounty_task: Dict[str, Any], router: AgentTaskRouter) -> str:
-    title = str(bounty_task.get("title") or "")
-    desc = str(bounty_task.get("description") or "")
+def classify_assigned_lane(task_obj: Dict[str, Any], router: AgentTaskRouter) -> str:
+    title = str(task_obj.get("title") or "")
+    desc = str(task_obj.get("description") or "")
     combined = f"{title} {desc}".lower()
     if any(tok in combined for tok in ("security", "ssrf", "traversal", "vulnerability", "injection", "cwe")):
         return "SECURITY_REVIEWER"
     route_env = router.route_task(
         objective=f"{title}: {desc}",
-        candidate_files=bounty_task.get("target_files") or [],
+        candidate_files=task_obj.get("target_files") or [],
     )
     if route_env.payload.assignments:
-        first_role = route_env.payload.assignments[0].role_id
-        if first_role in ("DEBUGGER", "TEST_WRITER"):
-            return "BOUNTY_SCOUT"
-        return first_role
-    return "BOUNTY_SCOUT"
+        return route_env.payload.assignments[0].role_id
+    return "INTEGRATOR"
 
 
 def execute_bridge_rehearsal(request_envelope: Dict[str, Any]) -> Dict[str, Any]:
@@ -111,18 +108,18 @@ def execute_bridge_rehearsal(request_envelope: Dict[str, Any]) -> Dict[str, Any]
     if not expected_sha or not hmac.compare_digest(computed_sha, expected_sha):
         raise ValueError("Bridge payload SHA-256 integrity mismatch (tamper rejected)")
 
-    bounty_task = payload.get("bounty_task") or {}
-    task_sha = str(bounty_task.get("payload_sha256") or "")
+    task_obj = payload.get("verification_task") or payload.get("bounty_task") or {}
+    task_sha = str(task_obj.get("payload_sha256") or "")
     if task_sha and hmac.compare_digest(task_sha.lower(), computed_sha):
-        raise ValueError("Hash-scope collision: bounty_task.payload_sha256 must not overload bridge payload hash")
+        raise ValueError("Hash-scope collision: task payload_sha256 must not overload bridge payload hash")
 
-    target_files = sanitize_relative_paths(bounty_task.get("target_files") or [])
-    test_cmd = " ".join(str(bounty_task.get("test_command") or "npm test").split())
+    target_files = sanitize_relative_paths(task_obj.get("target_files") or [])
+    test_cmd = " ".join(str(task_obj.get("test_command") or "npm test").split())
     if test_cmd not in ALLOWED_VERIFICATION_COMMANDS:
         raise ValueError(f"Disallowed verification command: {test_cmd}")
 
     router = AgentTaskRouter()
-    assigned_lane = classify_assigned_lane(bounty_task, router)
+    assigned_lane = classify_assigned_lane(task_obj, router)
 
     response_core = {
         "schema_version": BRIDGE_RESPONSE_SCHEMA,
