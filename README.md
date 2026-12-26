@@ -1,5 +1,12 @@
 # CouncilEngine
 
+<p align="left">
+  <img src="https://img.shields.io/badge/python-3.10%2B-3776AB?style=flat&logo=python&logoColor=white" alt="Python 3.10+">
+  <img src="https://img.shields.io/badge/egress-zero--egress%20offline-10b981?style=flat" alt="Zero-Egress Offline">
+  <img src="https://img.shields.io/badge/gate-HITL%20signed%20tokens-6366f1?style=flat" alt="HITL Signed Tokens">
+  <img src="https://img.shields.io/badge/license-MIT-blue?style=flat" alt="MIT License">
+</p>
+
 Offline deterministic verification helper, task router, AST/policy auditor, human-approval promotion gate, and RLVR reward harness for local control planes.
 
 > [!NOTE]
@@ -63,8 +70,17 @@ python -B anti_wrapper_audit.py --target-dir . --baseline-file ANTI_WRAPPER_BASE
 
 Both Dizzy (`lib/hitl_approval_gateway.mjs`) and CouncilEngine (`human_approval.py`) enforce the same explicit workflow states for promotion and authority upgrades:
 
-```text
-running -> waiting_for_approval -> approved | rejected -> resumed | cancelled
+```mermaid
+stateDiagram-v2
+    [*] --> running
+    running --> waiting_for_approval: Promotion / authority upgrade requested
+    waiting_for_approval --> approved: Signed human decision + SHA-256 payload bind
+    waiting_for_approval --> rejected: Human rejection recorded
+    approved --> resumed: Verify resume_token
+    approved --> cancelled
+    rejected --> [*]
+    resumed --> [*]
+    cancelled --> [*]
 ```
 
 - Promotion or authority upgrades never auto-approve silently.
